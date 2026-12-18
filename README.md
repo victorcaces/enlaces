@@ -9,9 +9,9 @@ Herramienta para armar ejercicios de armonía a cuatro voces de 16 compases, aco
 *Haz clic en la imagen para abrir la herramienta.*
 
 **Autor:** Víctor Caces Riquelme · victorcaces@gmail.com · Licenciado en Ciencias y Artes Musicales, PUCV (Chile)
-**Versión:** 1.5 (18-12-2026)
+**Versión:** 1.6 (18-12-2026)
 **Desarrollo:** con asistencia de Claude (Anthropic) en la programación.
-**Herramienta hermana:** [Cadencias alteradas](https://github.com/victorcaces/cadencias-alteradas), con 48 frases ya escritas.
+**Herramienta hermana:** [Acordes alterados](https://github.com/victorcaces/cadencias-alteradas) (antes «Cadencias alteradas»), con 48 frases ya escritas.
 
 ## Armar la armonía
 
@@ -21,6 +21,8 @@ Tú eliges el grado y la inversión de cada acorde, y el programa calcula cómo 
 
 Al marcar **Ejercicio** se oculta parte de la partitura para practicar en el teclado. En **Bajo continuo** queda solo el bajo con sus números y se tocan las otras tres voces. En **Bajo y soprano (Morris)** quedan el bajo cifrado y la melodía, y se completan contralto y tenor, como en los ejercicios de R. O. Morris en *Figured harmony at the keyboard*. Al desmarcar la casilla reaparece la versión escrita, para comparar. El botón **¿Qué es esto?** abre una explicación breve para quien empieza.
 
+**Ejercicios guiados.** La herramienta trae 17 ejercicios ya armados, uno por cada cadencia final y en distintas tonalidades. Al elegir uno aparecen el bajo cifrado y la soprano; se tocan al piano la contralto y el tenor, y con **Ver solución** se compara con la realización completa. Están escritos al estilo de los ejercicios de Morris y comprobados con el verificador del programa; no son transcripciones de su libro.
+
 **Qué es un bajo cifrado.** Es la forma en que se escribía el bajo continuo en la música barroca: una sola línea de bajo con números. Los números indican qué intervalos tocar sobre cada nota del bajo, y quien acompañaba armaba los acordes a partir de ellos. En la herramienta, esos números van bajo el bajo y, debajo de ellos, el análisis en grados, que indica qué función cumple cada acorde en la tonalidad. Se puede elegir ver el bajo cifrado, los grados o ambos.
 
 ## Detalle técnico
@@ -29,7 +31,7 @@ Al marcar **Ejercicio** se oculta parte de la partitura para practicar en el tec
 - **Semáforo de la paleta:** antes de elegir, cada acorde se colorea en verde si se puede enlazar correctamente con lo anterior (y con el acorde fijo siguiente, cuando lo hay), en ámbar si solo es posible con aviso y en gris si no existe una disposición correcta.
 - **Conducción de voces:** cada cambio recalcula el ejercicio buscando la disposición de menor movimiento que cumple las reglas del verificador (paralelas, saltos, intervalos aumentados, duplicaciones, sensibles, séptimas, quintas aumentadas, sexta aumentada y ♭2). La soprano la elige el programa y se puede cambiar con Soprano ▲▼.
 - **Quintas de Mozart:** se sigue a Morales Quintana, que las considera inevitables y permitidas. Si hay otra disposición casi igual de buena sin ellas, el programa la prefiere; si no, las deja y las marca aparte, sin contarlas como error. Morris (p. 43) prefiere resolver la sexta alemana a través de la I6/4.
-- **Bajo cifrado al estilo inglés de Morris:** intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Sextas aumentadas y napolitano según el §10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6); la tríada aumentada se cifra ♯5.
+- **Bajo cifrado al estilo inglés de Morris:** intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Sextas aumentadas y napolitano según el apartado 10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6); la tríada aumentada se cifra ♯5.
 - **Adornos en la soprano** (notas de paso, bordaduras, retardos, síncopas, tresillos), verificados contra paralelas, cruces e intervalos aumentados.
 - **Audio:** coro, clavecín o piano; se escucha desde el inicio, desde cualquier compás o un solo acorde.
 - **Colores de las armonías:** una propuesta de color para cada acorde (tono según la fundamental; claridad y saturación según la calidad), con sus fuentes. Es un apoyo para estudiar, no un dato: ningún estudio midió colores de acordes aislados.
@@ -40,7 +42,8 @@ Al marcar **Ejercicio** se oculta parte de la partitura para practicar en el tec
 1. Elige modo, tonalidad y cadencia final.
 2. Agrega acordes desde la paleta; toca un acorde de la partitura para cambiarlo o escucharlo.
 3. Usa **Completar al azar** si quieres un ejercicio de partida.
-4. Activa **Ejercicio** y elige **Bajo continuo** o **Bajo y soprano (Morris)** para practicar; elige también si ves bajo cifrado, grados o ambos.
+4. O elige uno de los **Ejercicios guiados** y usa **Ver solución** para comparar.
+5. Activa **Ejercicio** y elige **Bajo continuo** o **Bajo y soprano (Morris)** para practicar; elige también si ves bajo cifrado, grados o ambos.
 
 ## Derechos
 
