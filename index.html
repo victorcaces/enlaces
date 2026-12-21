@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.10">
+<meta name="version" content="1.11">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enlaces</title>
 <meta name="claude:search" content="Enlaces: ejercicios interactivos de armonía a cuatro voces de 16 compases, en la línea del bajo cifrado de R. O. Morris. Se eligen acordes de una paleta de grados, tétradas, dominantes secundarias, intercambio modal, acordes alterados y aumentados en todas sus inversiones; el programa calcula la conducción de voces, escribe el bajo cifrado, marca quintas, resoluciones y adornos, y hace sonar el resultado con coro, clavecín o piano. La partitura tiene aspecto de manuscrito iluminado con acentos luminosos, y una paleta final propone colores sinestésicos para cada armonía.">
@@ -168,7 +168,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <select id="favsel" aria-label="Favoritos guardados"></select>
       <button type="button" class="gbtn" id="favdel" disabled>Borrar favorito</button>
       <button type="button" class="gbtn" id="png">Descargar imagen</button>
-      <button type="button" class="gbtn" id="prt">Imprimir o PDF</button>
+      <button type="button" class="gbtn" id="pdf">Descargar PDF</button>
+      <button type="button" class="gbtn" id="prt">Imprimir</button>
       <button type="button" class="gbtn" id="favexp">Descargar favoritos</button>
       <label class="gbtn" id="favimpl">Cargar favoritos<input type="file" id="favimp" accept=".json,application/json" hidden></label>
       <span class="astat" id="kstat" aria-live="polite"></span>
@@ -178,7 +179,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p><b>Bajo continuo.</b> Queda solo el bajo con sus números y tú tocas las otras tres voces. Así acompañaban los tecladistas en la música barroca: leían una línea de bajo con números y armaban los acordes sobre ella.</p>
       <p><b>Bajo y soprano (Morris).</b> Quedan el bajo cifrado y la melodía de la soprano, y tú completas contralto y tenor. Es el tipo de ejercicio de R. O. Morris en <i>Figured harmony at the keyboard</i>.</p>
       <p><b>Ejercicios guiados.</b> Son 48, uno por cada cadencia final: ocho por bloque (napolitano, sextas italiana, francesa y alemana, sextas sobre el VII y modulación enarmónica), igual que las frases de Acordes alterados, en distintas tonalidades de ambos modos. Al elegir uno se activa el ejercicio Bajo y soprano (Morris). Están escritos al estilo de los ejercicios de Morris y comprobados con el verificador del programa; no son transcripciones de su libro.</p>
-      <p><b>Guardar y exportar.</b> «Guardar en favoritos» conserva el ejercicio con un nombre, en este navegador. «Descargar favoritos» crea un archivo para llevarlos a otro equipo, y «Cargar favoritos» los recupera. «Descargar imagen» guarda la partitura tal como se ve (con o sin las voces ocultas del ejercicio) y «Imprimir o PDF» la imprime o la guarda en PDF.</p>
+      <p><b>Guardar y exportar.</b> «Guardar en favoritos» conserva el ejercicio con un nombre, en este navegador. «Descargar favoritos» crea un archivo para llevarlos a otro equipo, y «Cargar favoritos» los recupera. «Descargar imagen» y «Descargar PDF» guardan la partitura tal como se ve (con o sin las voces ocultas del ejercicio); «Imprimir» la manda a la impresora.</p>
       <p><b>Bajo cifrado, grados o ambos.</b> Los números del bajo dicen qué intervalos tocar sobre cada nota: sin número, acorde en estado fundamental; 6, primera inversión; 6/4, segunda inversión; 7, acorde de séptima; 6/5, 4/3 y 4/2, sus inversiones; una alteración sola (♯, ♭, ♮) se refiere a la 3ª. Los grados (I, IV, V…) dicen qué función cumple cada acorde en la tonalidad. En un ejercicio, mostrar los grados es una ayuda.</p>
     </div>
     <div id="score" role="img" aria-label="Partitura a cuatro voces"></div>
@@ -292,9 +293,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p class="foot">Puntos fijos de cada ejercicio: el c. 1 empieza en el I grado (en estado fundamental o en primera inversión; toca el primer acorde para cambiarlo), el c. 8 es una semicadencia en el V grado y los c. 13–16 contienen la cadencia elegida con su acorde alterado; en el c. 13 la primera mitad es libre y la segunda es el acorde que prepara el alterado. Todo lo demás lo eliges en la paleta, en blanca (dos acordes por compás) o en redonda.</p>
       <p class="foot">Cada vez que agregas o cambias un acorde, el programa recalcula la conducción de todo el ejercicio buscando la disposición de menor movimiento que cumple las reglas del verificador (paralelas, saltos, intervalos aumentados, duplicaciones, sensibles, séptimas, quintas aumentadas, sexta aumentada y ♭2). La soprano la elige el programa; si quieres otra, toca el acorde y usa Soprano ▲▼. La paleta se colorea antes de elegir: verde si el acorde se puede enlazar correctamente con lo anterior (y con el acorde fijo siguiente, cuando lo hay), ámbar si solo es posible con aviso, gris si no existe disposición correcta.</p>
       <p class="foot">Bajo cifrado al estilo inglés de R. O. Morris, <i>Figured Harmony at the Keyboard</i> (Oxford University Press): los números indican los intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Las sextas aumentadas y el napolitano siguen el apartado 10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6), y la tríada aumentada se cifra ♯5. Los grados romanos siguen a Morales Quintana (2000), <i>Manual de armonía</i>. Morris (pág. 43) señala que la sexta alemana resuelve en V directamente o a través de la I6/4, y que esto último es necesario si se quieren evitar las quintas consecutivas; Morales las considera inevitables y permitidas. El programa sigue el criterio de Morales: si una disposición sin quintas de Mozart es casi igual de buena, la prefiere; si no, las deja y las marca aparte, sin contarlas como error.</p>
-      <p class="foot">Notación: VexFlow 4.2.3 (MIT). Piano: Salamander Grand Piano V3, de Alexander Holm (CC BY 3.0). Coro, clavecín, campanas y violín sintetizados en el navegador. Los ejercicios se guardan en este navegador, por tonalidad y tipo de cadencia.</p>
+      <p class="foot">Notación: VexFlow 4.2.3 (MIT). Piano: Salamander Grand Piano V3, de Alexander Holm (CC BY 3.0). Violín y violonchelo (registro grave): VSCO 2 Community Edition, Versilian Studios (CC0). Coro, clavecín y campanas sintetizados en el navegador. Los ejercicios se guardan en este navegador, por tonalidad y tipo de cadencia.</p>
     </details>
-    <p class="credit">Enlaces <b>v1.10</b> (21-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
+    <p class="credit">Enlaces <b>v1.11</b> (21-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
   </section>
 </main>
 
@@ -687,7 +688,7 @@ const CORE = (() => {
   };
   const ALT = { It: ['It', '6', '♯'], Fr: ['F', '4', '3'], FrT: ['F', '6♯', '4'], Ger: ['A', '6♯', '5♭'], GerAA: ['A', '6♯', '4♯♯'], ItVII: ['It', '6', '', '(VII)'], GerVII: ['A', '6', '5', '(VII)'], FrVII: ['F', '4', '3', '(VII)'] };
   const FIG3 = { '': [], 6: ['6'], 64: ['6', '4'] }, FIG7 = { 7: ['7'], 65: ['6', '5'], 43: ['4', '3'], 2: ['4', '2'] };
-  const TGT = { II: '2', III: { min: 'b3', maj: '3' }, IV: '4', V: '5', VI: { min: 'b6', maj: '6' }, N: 'b2' };
+  const TGT = { II: '2', III: { min: 'b3', maj: '3' }, IV: '4', V: '5', VI: { min: 'b6', maj: '6' }, VII: { min: 'b7', maj: '7' }, N: 'b2' };
   const pick = (v, mode) => (typeof v === 'object' && !Array.isArray(v) ? v[mode] : v);
   let HOME = { l: 0, a: 0 }, HMODE = 'min';
   function setHome(t, mode) { HOME = t; HMODE = mode }
@@ -704,7 +705,7 @@ const CORE = (() => {
     if (tok.startsWith('=')) { enh = true; tok = tok.slice(1) }
     if (tok.includes('@')) { [tok, reg] = tok.split('@') }
     const R = regionKey(reg, HMODE), key = R.key, mode = R.mode;
-    const m = /^(It|Fr|FrT|Ger|GerAA|ItVII|GerVII|FrVII|N|IIø|VII°|V7\+|V\+|III\+|I\+|bVI|bIII|VII|III|II|IV|iv|VI|V|I|i)(65|64|43|7|6|2)?(?:\/(II|III|IV|VI|V|N))?$/.exec(tok);
+    const m = /^(It|Fr|FrT|Ger|GerAA|ItVII|GerVII|FrVII|N|IIø|VII°|V7\+|V\+|III\+|I\+|bVI|bIII|VII|III|II|IV|iv|VI|V|I|i)(65|64|43|7|6|2)?(?:\/(VII|III|II|IV|VI|V|N))?$/.exec(tok);
     if (!m) throw new Error('cifrado desconocido: ' + tok0);
     let [, base, fig = '', tg] = m;
     let tonic = key, tmode = mode, sec = !!tg;
@@ -1030,7 +1031,7 @@ let FAV = []; try { FAV = JSON.parse(localStorage.getItem(FKEY) || '[]') || [] }
 const favSave = () => { try { localStorage.setItem(FKEY, JSON.stringify(FAV)); return true } catch (e) { $('#kstat').textContent = 'No se pudo guardar en este navegador'; return false } };
 const kmsg = t => { $('#kstat').textContent = t; clearTimeout(kmsg.t); kmsg.t = setTimeout(() => $('#kstat').textContent = '', 4000) };
 function fillFav() { const b = $('#favdel'); delete b.dataset.arm; b.textContent = 'Borrar favorito'; favsel.innerHTML = `<option value="">${FAV.length ? `Favoritos (${FAV.length})…` : 'Sin favoritos guardados'}</option>` + FAV.map(f => `<option value="${f.id}">${f.n.replace(/</g, '&lt;')}</option>`).join(''); $('#favdel').disabled = true }
-function keyName() { return (SOLF[S.key[0]] + S.key.slice(1).replace('#', '♯').replace('b', '♭')).replace(/^./, c => S.mode === 'maj' ? c.toUpperCase() : c) + (S.mode === 'maj' ? ' mayor' : ' menor') }
+function keyName() { return (SOLF[S.key[0]] + S.key.slice(1).replace('#', '♯').replace('b', '♭')).replace(/^./, c => S.mode === 'maj' ? c.toUpperCase() : c.toLowerCase()) + (S.mode === 'maj' ? ' mayor' : ' menor') }
 function backup(k, mine, next) {
   if (!mine || mine.length < 2 || JSON.stringify(mine) === JSON.stringify(next) || GUIDED.some(g => JSON.stringify(g.slots) === JSON.stringify(mine)) || FAV.some(f => JSON.stringify(f.slots) === JSON.stringify(mine))) return;
   const [tid, key, mode] = k.split('|'), t = T0(tid); if (!t) return;
@@ -1060,8 +1061,11 @@ $('#favdel').onclick = () => { // dos toques para borrar (sin ventana de confirm
   delete b.dataset.arm; b.textContent = 'Borrar favorito'; FAV = FAV.filter(x => x !== f); favSave(); fillFav(); kmsg('Favorito borrado');
 };
 // dentro de claude.ai las descargas pasan por la capacidad «downloads»; fuera (GitHub Pages, versión sin conexión), por un enlace normal
-let DL = null; try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d }).catch(() => {}) } catch (e) {}
-const download = (blob, name) => {
+let DL = null;
+const getDL = () => { try { if (window.claude && typeof window.claude.use === 'function') return Promise.race([window.claude.use('downloads'), new Promise(r => setTimeout(() => r(null), 2500))]).catch(() => null) } catch (e) {} return Promise.resolve(null) };
+getDL().then(d => { if (d) DL = d });
+const download = async (blob, name) => {
+  if (!DL) DL = await getDL();
   if (DL) { DL.save({ filename: name, data: blob }).then(() => kmsg('Archivo descargado')).catch(e => kmsg(e && e.code === 'declined' ? 'Descarga cancelada' : e && e.code === 'host_unavailable' ? 'Esta app no guarda archivos: abre Enlaces en un navegador' : 'No se pudo descargar aquí')); return }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500);
 };
@@ -1075,15 +1079,15 @@ $('#favimp').onchange = e => {
     favSave(); fillFav(); kmsg(n ? `${n} favorito${n > 1 ? 's' : ''} cargado${n > 1 ? 's' : ''}` : 'No había favoritos nuevos en el archivo');
   }).catch(() => kmsg('El archivo no es un archivo de favoritos de Enlaces'));
 };
-$('#png').onclick = async () => {
+function sheetCanvas() { return new Promise((done, fail) => {
   const box = $('#score'), ow = box.style.width; if (box.clientWidth < 620) { box.style.width = '1100px'; renderScore() } // la imagen sale siempre con 4 compases por sistema
-  const src = $('#score svg'); if (!src) { box.style.width = ow; return }
+  const src = $('#score svg'); if (!src) { box.style.width = ow; fail(); return }
   const cl = src.cloneNode(true); cl.querySelectorAll('.col,.cur,.hit').forEach(n => n.remove());
   const W = +src.getAttribute('width') || src.getBoundingClientRect().width, H = +src.getAttribute('height') || src.getBoundingClientRect().height;
   cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); cl.setAttribute('width', W); cl.setAttribute('height', H);
   if (box.style.width !== ow) { box.style.width = ow; renderScore() }
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)], { type: 'image/svg+xml' }));
-  const img = new Image(); img.onerror = () => { URL.revokeObjectURL(url); kmsg('No se pudo crear la imagen') };
+  const img = new Image(); img.onerror = () => { URL.revokeObjectURL(url); fail() };
   img.onload = () => {
     const k = 2, head = 92, cv = document.createElement('canvas'); cv.width = (W + 40) * k; cv.height = (H + head + 40) * k;
     const g = cv.getContext('2d'); g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, W + 40, H + head + 40);
@@ -1091,11 +1095,30 @@ $('#png').onclick = async () => {
     g.fillStyle = '#333'; g.font = '16px "Libre Franklin", Arial, sans-serif'; g.fillText([...$('#sub').childNodes].map(n => n.textContent.trim()).filter(Boolean).join(' · '), 20, 66);
     g.drawImage(img, 20, head, W, H); URL.revokeObjectURL(url);
     g.fillStyle = '#777'; g.font = '12px "Libre Franklin", Arial, sans-serif'; g.fillText(`Enlaces · Víctor Caces Riquelme${S.ex ? ' · ejercicio' : ''}`, 20, H + head + 26);
-    cv.toBlob(b => { if (b) download(b, fname(`Enlaces ${$('#title').textContent} ${keyName()}${S.ex ? ' ejercicio' : ''}.png`)); else kmsg('No se pudo crear la imagen') }, 'image/png');
+    done(cv);
   };
   img.src = url;
-};
-$('#prt').onclick = () => window.print();
+}) }
+const outName = ext => fname(`Enlaces ${$('#title').textContent} ${keyName()}${S.ex ? ' ejercicio' : ''}.${ext}`);
+$('#png').onclick = () => sheetCanvas().then(cv => cv.toBlob(b => b ? download(b, outName('png')) : kmsg('No se pudo crear la imagen'), 'image/png')).catch(() => kmsg('No se pudo crear la imagen'));
+// PDF de una página A4 con la partitura como imagen JPEG (sin bibliotecas externas)
+function pdfFromJpeg(jpg, w, h) {
+  const PW = 595.28, PH = 841.89, M = 28, s = Math.min((PW - 2 * M) / w, (PH - 2 * M) / h), dw = w * s, dh = h * s, x = (PW - dw) / 2, y = PH - M - dh;
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length };
+  const obj = (n, body, stream) => { offs[n] = len; add(`${n} 0 obj\n${body}\n`); if (stream) { add('stream\n'); add(stream); add('\nendstream\n') } add('endobj\n') };
+  add('%PDF-1.4\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>`);
+  const cs = enc.encode(`q ${dw.toFixed(2)} 0 0 ${dh.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm /Im0 Do Q`);
+  obj(4, `<< /Length ${cs.length} >>`, cs);
+  obj(5, `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`, jpg);
+  const xref = len; add(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map(n => String(offs[n]).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+$('#pdf').onclick = () => sheetCanvas().then(cv => new Promise((ok, ko) => cv.toBlob(b => b ? ok(b) : ko(), 'image/jpeg', .92)).then(b => b.arrayBuffer()).then(a => download(pdfFromJpeg(new Uint8Array(a), cv.width, cv.height), outName('pdf')))).catch(() => kmsg('No se pudo crear el PDF'));
+$('#prt').onclick = () => { try { window.print() } catch (e) { kmsg('Este visor no permite imprimir: usa «Descargar PDF»') } };
 fillFav();
 
 // ---- ejercicio ----
@@ -1351,7 +1374,8 @@ function palDefs() {
   const T3 = ['', '6', '64'], T7 = ['7', '65', '43', '2'];
   const rn = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   D.push({ h: 'Grados del tono', rows: rn.map(r => ({ rn: r, groups: [T3.map(f => r + f), (r === 'VII' && !maj ? T7.map(f => 'VII°' + f) : T7.map(f => r + f))] })) });
-  const tg = maj ? ['II', 'III', 'IV', 'V', 'VI'] : ['III', 'IV', 'V', 'VI'];
+  // se tonicizan solo acordes mayores o menores (Morales Quintana, 2000, p. 49): en menor no el II° y en mayor no el VII°; en ambos modos, el napolitano (p. 60)
+  const tg = maj ? ['II', 'III', 'IV', 'V', 'VI', 'N'] : ['III', 'IV', 'V', 'VI', 'VII', 'N'];
   D.push({ h: 'Dominantes secundarias (funciones transitorias)', rows: tg.map(t => ({ rn: '→ ' + t, groups: [['', '6'].map(f => 'V' + f + '/' + t), T7.map(f => 'V' + f + '/' + t), T7.map(f => 'VII°' + f + '/' + t)] })) });
   if (maj) D.push({ h: 'Intercambio modal (del modo menor)', rows: [{ rn: 'i', groups: [T3.map(f => 'i' + f)] }, { rn: 'iv', groups: [['', '6'].map(f => 'iv' + f)] }, { rn: '♭VI', groups: [['', '6'].map(f => 'bVI' + f)] }, { rn: '♭III', groups: [['', '6'].map(f => 'bIII' + f)] }, { rn: 'IIø', groups: [T7.map(f => 'IIø' + f)] }, { rn: 'VII°', groups: [T7.map(f => 'VII°' + f)] }] });
   D.push({ h: 'Acordes alterados', rows: [{ rn: 'N', groups: [['N6', 'N65']] }, { rn: 'Sextas', groups: [['It', 'Fr', 'FrT', 'Ger'].concat(maj ? ['GerAA'] : [])] }, { rn: 'Sobre VII', groups: [['ItVII', 'GerVII', 'FrVII']] }] });
@@ -1549,7 +1573,28 @@ function violin(m, v, t, d) {
   env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(A, t + .09); env.gain.setValueAtTime(A, t + d); env.gain.linearRampToValueAtTime(0, t + d + .2);
   [...oss, lfo].forEach(o => { o.start(t); o.stop(t + d + .25) }); live.push(...oss, lfo);
 }
-const PLAY = { coro: choir, clave, piano, campana, violin };
+// violín con muestras reales: Solo Violin «Arco Vib» de VSCO 2 Community Edition (CC0); bajo el sol3, violonchelos (Cello Section «susvib») de la misma colección
+const VLN = { 55: 'G3', 57: 'A3', 60: 'C4', 64: 'E4', 67: 'G4', 69: 'A4', 72: 'C5', 76: 'E5', 79: 'G5', 81: 'A5', 84: 'C6', 88: 'E6', 91: 'G6', 93: 'A6', 96: 'C7' };
+const VCL = { 35: 'B1', 38: 'D2', 41: 'F2', 45: 'A2', 48: 'C3', 52: 'E3', 55: 'G3' };
+const getMp3 = p => fetch(p).then(r => { if (!r.ok) throw 0; return r.arrayBuffer() });
+let VB = null, vload = null;
+function loadStrings() {
+  if (VB) return Promise.resolve(); if (vload) return vload; if (!ac()) return Promise.reject();
+  const one = (dir, m, n) => getMp3(`${dir}/${n}.mp3`).then(a => new Promise((ok, ko) => AC.decodeAudioData(a, ok, ko))).then(b => [dir, +m, b]);
+  vload = Promise.all([...Object.entries(VLN).map(([m, n]) => one('violin', m, n)), ...Object.entries(VCL).map(([m, n]) => one('cello', m, n))])
+    .then(l => { VB = { violin: {}, cello: {} }; l.forEach(([d, m, b]) => VB[d][m] = b) }).catch(e => { vload = null; throw e });
+  return vload;
+}
+function violinS(m, v, t, d) {
+  if (!VB) return violin(m, v, t, d);
+  const set = m < 55 ? VB.cello : VB.violin, ks = Object.keys(set).map(Number), k = ks.reduce((a, b) => Math.abs(b - m) < Math.abs(a - m) ? b : a);
+  const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = set[k]; s.playbackRate.value = 2 ** ((m - k) / 12);
+  if (d > 6.2) { s.loop = true; s.loopStart = 2.2; s.loopEnd = 6.2 }
+  const A = .5 * [1.05, .9, .9, 1][v];
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(A, t + .05); g.gain.setValueAtTime(A, t + d); g.gain.linearRampToValueAtTime(0, t + d + .28);
+  s.connect(g); g.connect(OUT); s.start(t); s.stop(t + d + .32); live.push(s);
+}
+const PLAY = { coro: choir, clave, piano, campana, violin: violinS };
 function stopAll() {
   live.forEach(o => { try { o.stop() } catch (e) {} }); live = []; timers.forEach(clearTimeout); timers = [];
   document.querySelectorAll('#score .col.on').forEach(r => r.classList.remove('on'));
@@ -1559,6 +1604,7 @@ const light = i => { document.querySelectorAll('#score .col').forEach(r => r.cla
 async function prep() {
   if (!ac()) { $('#astat').textContent = 'Este navegador no permite audio'; return false }
   if (AC.state === 'suspended') try { await AC.resume() } catch (e) {}
+  if (S.tim === 'violin' && !VB) { $('#astat').textContent = 'Cargando violín…'; try { await loadStrings(); $('#astat').textContent = '' } catch (e) { $('#astat').textContent = 'Violín sin muestras: se usa violín sintético' } }
   if (S.tim === 'piano' && !PB) { $('#astat').textContent = 'Cargando piano…'; try { await loadPiano(); $('#astat').textContent = '' } catch (e) { $('#astat').textContent = 'Piano sin muestras: se usa piano sintético' } }
   return true;
 }
