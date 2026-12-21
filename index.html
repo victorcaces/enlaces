@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.8">
+<meta name="version" content="1.9">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enlaces</title>
 <meta name="claude:search" content="Enlaces: ejercicios interactivos de armonía a cuatro voces de 16 compases, en la línea del bajo cifrado de R. O. Morris. Se eligen acordes de una paleta de grados, tétradas, dominantes secundarias, intercambio modal, acordes alterados y aumentados en todas sus inversiones; el programa calcula la conducción de voces, escribe el bajo cifrado, marca quintas, resoluciones y adornos, y hace sonar el resultado con coro, clavecín o piano. La partitura tiene aspecto de manuscrito iluminado con acentos luminosos, y una paleta final propone colores sinestésicos para cada armonía.">
@@ -45,6 +45,22 @@ button,select{font:inherit;color:inherit}
 .keys button[aria-pressed=true]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-5px;transform:translateY(-2px)}
 .pick{display:flex;gap:6px;flex:1 1 320px}
 .gbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer;white-space:nowrap}
+.keep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.keep select{min-height:44px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font:inherit}
+label.gbtn{display:inline-flex;align-items:center}
+.pb.used{border-color:rgba(0,0,0,.35)}
+@media print{
+  @page{margin:12mm}
+  html,body{background:#fff!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important}
+  body *:has(.sheet){min-height:0!important;height:auto!important}
+  body *:not(:has(.sheet)):not(.sheet):not(.sheet *){display:none!important}
+  body *:has(.sheet){margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important;width:auto!important}
+  .sheet .ctl,.sheet .opt,.sheet .exhelp,.sheet .leg,.sheet .rib,.sheet .ribl,.sheet .corner,.sheet .sel,#keep,#score .col,#score .cur{display:none!important}
+  .sheet{margin:0;padding:0;box-shadow:none;border:0;background:#fff!important}
+  .sheet{min-height:0!important}
+  #score{overflow:visible}
+  #score svg{width:auto!important;max-width:100%!important;height:auto!important;max-height:232mm;margin:0 auto}
+}
 .gbtn:disabled{opacity:.35;cursor:not-allowed}
 .ghint{margin:6px 0 0;font-size:14px;color:var(--mut, #555);max-width:80ch}
 .pick select{flex:1;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
@@ -90,8 +106,6 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .rib i b{flex:1}
 .rib i.now{box-shadow:0 0 0 2px #e9c46a,0 0 10px #e9c46a}
 .ribl{display:flex;justify-content:space-between;font-size:12px;color:#6b5634;margin-bottom:4px}
-.seal{display:none;margin-left:auto;flex:none;width:86px;height:86px;filter:drop-shadow(0 3px 4px rgba(60,10,10,.45))}
-.seal.on{display:block;animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes stamp{from{transform:scale(1.8) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-8deg);opacity:1}}
 .sheet h2{font-size:clamp(22px,3vw,28px);font-weight:800;color:#111}
 .sheet .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:6px 0 4px;font-size:15px;color:#444}
@@ -128,12 +142,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </style>
   <section class="sheet" aria-label="Partitura">
     <svg class="corner c1" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29M9 43V18Q9 9 18 9h25M14 22q8-8 16 0t16 0"/><circle cx="14" cy="14" r="3"/></svg><svg class="corner c2" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29M9 43V18Q9 9 18 9h25M14 22q8-8 16 0t16 0"/><circle cx="14" cy="14" r="3"/></svg><svg class="corner c3" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29M9 43V18Q9 9 18 9h25M14 22q8-8 16 0t16 0"/><circle cx="14" cy="14" r="3"/></svg><svg class="corner c4" viewBox="0 0 46 46" aria-hidden="true"><path d="M3 43V14Q3 3 14 3h29M9 43V18Q9 9 18 9h25M14 22q8-8 16 0t16 0"/><circle cx="14" cy="14" r="3"/></svg>
-    <div class="ttl"><span class="ini" id="ini" aria-hidden="true">N</span><div style="flex:1"><h2 id="title">—</h2><div class="sub" id="sub"></div></div>
-      <svg class="seal" id="seal" viewBox="0 0 100 100" role="img" aria-label="Ejercicio completo y sin errores"><path d="M50 4l7 6 9-2 4 8 9 2 0 9 7 6-4 8 4 8-7 6 0 9-9 2-4 8-9-2-7 6-7-6-9 2-4-8-9-2 0-9-7-6 4-8-4-8 7-6 0-9 9-2 4-8 9 2z" fill="#9b1b1f"/><circle cx="50" cy="50" r="31" fill="none" stroke="#e7b9a0" stroke-width="1.5"/><text x="50" y="45" text-anchor="middle" font-family="Cinzel,serif" font-size="11" font-weight="800" fill="#fbe3c8">SINE</text><text x="50" y="58" text-anchor="middle" font-family="Cinzel,serif" font-size="11" font-weight="800" fill="#fbe3c8">VITIO</text><text x="50" y="70" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-size="7" fill="#fbe3c8">sin errores</text></svg></div>
+    <div class="ttl"><span class="ini" id="ini" aria-hidden="true">N</span><div style="flex:1"><h2 id="title">—</h2><div class="sub" id="sub"></div></div></div>
     <div class="ribl"><span>Recorrido armónico</span><span id="ribt"></span></div>
     <div class="rib" id="rib" aria-hidden="true"></div>
     <div class="ctl top">
-      <div class="seg" id="tim" role="group" aria-label="Timbre"><button type="button" data-t="coro">Coro</button><button type="button" data-t="clave">Clavecín</button><button type="button" data-t="piano">Piano</button></div>
+      <div class="seg" id="tim" role="group" aria-label="Timbre"><button type="button" data-t="coro">Coro</button><button type="button" data-t="clave">Clavecín</button><button type="button" data-t="piano">Piano</button><button type="button" data-t="campana">Campanas</button><button type="button" data-t="violin">Violín</button></div>
       <label class="tempo">Tempo <input type="range" id="tempo" min="30" max="100" step="2"><span id="tv"></span></label>
       <div class="seg vx" id="vx" role="group" aria-label="Voces que suenan"><button type="button" data-v="3" title="Soprano">S</button><button type="button" data-v="2" title="Contralto">C</button><button type="button" data-v="1" title="Tenor">T</button><button type="button" data-v="0" title="Bajo">B</button></div>
       <span class="astat" id="astat" aria-live="polite"></span>
@@ -146,11 +159,22 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <label class="chk"><input type="checkbox" id="res"> Mostrar resoluciones</label>
       <div class="seg" id="cif" role="group" aria-label="Bajo el pentagrama" style="margin:4px 0"><button type="button" data-c="bajo">Bajo cifrado</button><button type="button" data-c="grados">Grados</button><button type="button" data-c="ambos">Ambos</button></div>
     </div>
+    <div class="keep" id="keep" role="group" aria-label="Guardar y exportar">
+      <button type="button" class="gbtn" id="favsave">Guardar en favoritos</button>
+      <select id="favsel" aria-label="Favoritos guardados"></select>
+      <button type="button" class="gbtn" id="favdel" disabled>Borrar favorito</button>
+      <button type="button" class="gbtn" id="png">Descargar imagen</button>
+      <button type="button" class="gbtn" id="prt">Imprimir o PDF</button>
+      <button type="button" class="gbtn" id="favexp">Descargar favoritos</button>
+      <label class="gbtn" id="favimpl">Cargar favoritos<input type="file" id="favimp" accept=".json,application/json" hidden></label>
+      <span class="astat" id="kstat" aria-live="polite"></span>
+    </div>
     <div class="exhelp" id="exhelp" hidden>
       <p><b>Ejercicio.</b> Oculta parte de la partitura para que completes tú las voces, en papel o tocando al piano. Al desmarcarlo vuelve la versión escrita, para comparar.</p>
       <p><b>Bajo continuo.</b> Queda solo el bajo con sus números y tú tocas las otras tres voces. Así acompañaban los tecladistas en la música barroca: leían una línea de bajo con números y armaban los acordes sobre ella.</p>
       <p><b>Bajo y soprano (Morris).</b> Quedan el bajo cifrado y la melodía de la soprano, y tú completas contralto y tenor. Es el tipo de ejercicio de R. O. Morris en <i>Figured harmony at the keyboard</i>.</p>
       <p><b>Ejercicios guiados.</b> Son 48, uno por cada cadencia final: ocho por bloque (napolitano, sextas italiana, francesa y alemana, sextas sobre el VII y modulación enarmónica), igual que las frases de Acordes alterados, en distintas tonalidades de ambos modos. Al elegir uno se activa el ejercicio Bajo y soprano (Morris). Están escritos al estilo de los ejercicios de Morris y comprobados con el verificador del programa; no son transcripciones de su libro.</p>
+      <p><b>Guardar y exportar.</b> «Guardar en favoritos» conserva el ejercicio con un nombre, en este navegador. «Descargar favoritos» crea un archivo para llevarlos a otro equipo, y «Cargar favoritos» los recupera. «Descargar imagen» guarda la partitura tal como se ve (con o sin las voces ocultas del ejercicio) y «Imprimir o PDF» la imprime o la guarda en PDF.</p>
       <p><b>Bajo cifrado, grados o ambos.</b> Los números del bajo dicen qué intervalos tocar sobre cada nota: sin número, acorde en estado fundamental; 6, primera inversión; 6/4, segunda inversión; 7, acorde de séptima; 6/5, 4/3 y 4/2, sus inversiones; una alteración sola (♯, ♭, ♮) se refiere a la 3ª. Los grados (I, IV, V…) dicen qué función cumple cada acorde en la tonalidad. En un ejercicio, mostrar los grados es una ayuda.</p>
     </div>
     <div id="score" role="img" aria-label="Partitura a cuatro voces"></div>
@@ -264,9 +288,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p class="foot">Puntos fijos de cada ejercicio: el c. 1 empieza en el I grado (en estado fundamental o en primera inversión; toca el primer acorde para cambiarlo), el c. 8 es una semicadencia en el V grado y los c. 13–16 contienen la cadencia elegida con su acorde alterado; en el c. 13 la primera mitad es libre y la segunda es el acorde que prepara el alterado. Todo lo demás lo eliges en la paleta, en blanca (dos acordes por compás) o en redonda.</p>
       <p class="foot">Cada vez que agregas o cambias un acorde, el programa recalcula la conducción de todo el ejercicio buscando la disposición de menor movimiento que cumple las reglas del verificador (paralelas, saltos, intervalos aumentados, duplicaciones, sensibles, séptimas, quintas aumentadas, sexta aumentada y ♭2). La soprano la elige el programa; si quieres otra, toca el acorde y usa Soprano ▲▼. La paleta se colorea antes de elegir: verde si el acorde se puede enlazar correctamente con lo anterior (y con el acorde fijo siguiente, cuando lo hay), ámbar si solo es posible con aviso, gris si no existe disposición correcta.</p>
       <p class="foot">Bajo cifrado al estilo inglés de R. O. Morris, <i>Figured Harmony at the Keyboard</i> (Oxford University Press): los números indican los intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Las sextas aumentadas y el napolitano siguen el apartado 10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6), y la tríada aumentada se cifra ♯5. Los grados romanos siguen a Morales Quintana (2000), <i>Manual de armonía</i>. Morris (pág. 43) señala que la sexta alemana resuelve en V directamente o a través de la I6/4, y que esto último es necesario si se quieren evitar las quintas consecutivas; Morales las considera inevitables y permitidas. El programa sigue el criterio de Morales: si una disposición sin quintas de Mozart es casi igual de buena, la prefiere; si no, las deja y las marca aparte, sin contarlas como error.</p>
-      <p class="foot">Notación: VexFlow 4.2.3 (MIT). Piano: Salamander Grand Piano V3, de Alexander Holm (CC BY 3.0). Coro y clavecín sintetizados en el navegador. Los ejercicios se guardan en este navegador, por tonalidad y tipo de cadencia.</p>
+      <p class="foot">Notación: VexFlow 4.2.3 (MIT). Piano: Salamander Grand Piano V3, de Alexander Holm (CC BY 3.0). Coro, clavecín, campanas y violín sintetizados en el navegador. Los ejercicios se guardan en este navegador, por tonalidad y tipo de cadencia.</p>
     </details>
-    <p class="credit">Enlaces <b>v1.8</b> (20-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
+    <p class="credit">Enlaces <b>v1.9</b> (21-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
   </section>
 </main>
 
@@ -996,6 +1020,65 @@ gsel.onchange = () => {
 };
 gsol.onclick = () => { if (!S.gid) return; S.ex = !S.ex; markEx(); save(); renderScore() };
 
+// ---- favoritos, imagen e impresión ----
+const FKEY = 'enlaces-fav-v1', favsel = $('#favsel');
+let FAV = []; try { FAV = JSON.parse(localStorage.getItem(FKEY) || '[]') || [] } catch (e) { FAV = [] }
+const favSave = () => { try { localStorage.setItem(FKEY, JSON.stringify(FAV)); return true } catch (e) { $('#kstat').textContent = 'No se pudo guardar en este navegador'; return false } };
+const kmsg = t => { $('#kstat').textContent = t; clearTimeout(kmsg.t); kmsg.t = setTimeout(() => $('#kstat').textContent = '', 4000) };
+function fillFav() { favsel.innerHTML = `<option value="">${FAV.length ? `Favoritos (${FAV.length})…` : 'Sin favoritos guardados'}</option>` + FAV.map(f => `<option value="${f.id}">${f.n.replace(/</g, '&lt;')}</option>`).join(''); $('#favdel').disabled = true }
+function keyName() { return (SOLF[S.key[0]] + S.key.slice(1).replace('#', '♯').replace('b', '♭')).replace(/^./, c => S.mode === 'maj' ? c.toUpperCase() : c) + (S.mode === 'maj' ? ' mayor' : ' menor') }
+function useEx(x) {
+  const k = `${x.tid}|${x.key}|${x.mode}`, mine = EX[k];
+  if (mine && mine.length > 1 && JSON.stringify(mine) !== JSON.stringify(x.slots) && !confirm('Ya tienes un ejercicio guardado con esta cadencia y tonalidad. ¿Reemplazarlo?')) return false;
+  S.tid = x.tid; S.mode = x.mode; S.key = x.key; EX[k] = x.slots.map(s => Object.assign({}, s)); return true;
+}
+$('#favsave').onclick = () => {
+  const t = T0(S.tid), def = `${S.mode === 'maj' && t.nMaj ? t.nMaj : t.n} · ${keyName()} · ${new Date().toLocaleDateString('es-CL')}`;
+  const n = prompt('Nombre del ejercicio', def); if (n == null) return;
+  FAV.push({ id: 'f' + Date.now(), n: n.trim() || def, tid: S.tid, mode: S.mode, key: S.key, slots: slots.map(s => Object.assign({}, s)) });
+  if (favSave()) { fillFav(); favsel.value = FAV[FAV.length - 1].id; $('#favdel').disabled = false; kmsg('Guardado en favoritos') }
+};
+favsel.onchange = () => {
+  const f = FAV.find(x => x.id === favsel.value); $('#favdel').disabled = !f; if (!f) return;
+  if (!T0(f.tid)) { kmsg('Este favorito usa una cadencia que ya no existe'); return }
+  if (!useEx(f)) { favsel.value = ''; $('#favdel').disabled = true; return }
+  S.gid = null; drawKeys(); fillTyp(); load(); favsel.value = f.id; $('#favdel').disabled = false;
+};
+$('#favdel').onclick = () => { const f = FAV.find(x => x.id === favsel.value); if (!f || !confirm(`¿Borrar «${f.n}» de los favoritos?`)) return; FAV = FAV.filter(x => x !== f); favSave(); fillFav(); kmsg('Favorito borrado') };
+const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) };
+const fname = s => s.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim();
+$('#favexp').onclick = () => { if (!FAV.length) { kmsg('No hay favoritos para descargar'); return } download(new Blob([JSON.stringify({ app: 'Enlaces', v: 1, fav: FAV }, null, 1)], { type: 'application/json' }), `Enlaces favoritos ${new Date().toISOString().slice(0, 10)}.json`) };
+$('#favimp').onchange = e => {
+  const file = e.target.files[0]; e.target.value = ''; if (!file) return;
+  file.text().then(t => {
+    const d = JSON.parse(t), L = Array.isArray(d) ? d : d.fav; if (!Array.isArray(L)) throw 0;
+    let n = 0; L.forEach(f => { if (f && f.id && T0(f.tid) && Array.isArray(f.slots) && /^(min|maj)$/.test(f.mode) && !FAV.some(x => x.id === f.id)) { FAV.push({ id: String(f.id), n: String(f.n || f.id), tid: f.tid, mode: f.mode, key: String(f.key), slots: f.slots }); n++ } });
+    favSave(); fillFav(); kmsg(n ? `${n} favorito${n > 1 ? 's' : ''} cargado${n > 1 ? 's' : ''}` : 'No había favoritos nuevos en el archivo');
+  }).catch(() => kmsg('El archivo no es un archivo de favoritos de Enlaces'));
+};
+$('#png').onclick = async () => {
+  const box = $('#score'), ow = box.style.width; if (box.clientWidth < 620) { box.style.width = '1100px'; renderScore() } // la imagen sale siempre con 4 compases por sistema
+  const src = $('#score svg'); if (!src) { box.style.width = ow; return }
+  const cl = src.cloneNode(true); cl.querySelectorAll('.col,.cur,.hit').forEach(n => n.remove());
+  const W = +src.getAttribute('width') || src.getBoundingClientRect().width, H = +src.getAttribute('height') || src.getBoundingClientRect().height;
+  cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); cl.setAttribute('width', W); cl.setAttribute('height', H);
+  if (box.style.width !== ow) { box.style.width = ow; renderScore() }
+  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)], { type: 'image/svg+xml' }));
+  const img = new Image(); img.onerror = () => { URL.revokeObjectURL(url); kmsg('No se pudo crear la imagen') };
+  img.onload = () => {
+    const k = 2, head = 92, cv = document.createElement('canvas'); cv.width = (W + 40) * k; cv.height = (H + head + 40) * k;
+    const g = cv.getContext('2d'); g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, W + 40, H + head + 40);
+    g.fillStyle = '#7a1720'; g.font = '700 26px Cinzel, Georgia, serif'; g.fillText($('#title').textContent, 20, 40);
+    g.fillStyle = '#333'; g.font = '16px "Libre Franklin", Arial, sans-serif'; g.fillText([...$('#sub').childNodes].map(n => n.textContent.trim()).filter(Boolean).join(' · '), 20, 66);
+    g.drawImage(img, 20, head, W, H); URL.revokeObjectURL(url);
+    g.fillStyle = '#777'; g.font = '12px "Libre Franklin", Arial, sans-serif'; g.fillText(`Enlaces · Víctor Caces Riquelme${S.ex ? ' · ejercicio' : ''}`, 20, H + head + 26);
+    cv.toBlob(b => { if (b) download(b, fname(`Enlaces ${$('#title').textContent} ${keyName()}${S.ex ? ' ejercicio' : ''}.png`)); else kmsg('No se pudo crear la imagen') }, 'image/png');
+  };
+  img.src = url;
+};
+$('#prt').onclick = () => window.print();
+fillFav();
+
 // ---- ejercicio ----
 function load() {
   stopAll(); sel = null; undo = []; markG();
@@ -1052,7 +1135,6 @@ function renderHues() {
   $('#rib').innerHTML = B.map(b => `<i data-b="">${b.filter(i => i >= 0).map(i => `<b style="background:${chordColor(seq[i].c).bg}"></b>`).join('')}</i>`).join('');
   const done = cursorT() >= END, errs = CHK.filter(c => c.lvl === 'err').length;
   $('#ribt').textContent = done ? (errs ? `16 de 16 compases · ${errs} problema${errs > 1 ? 's' : ''} por revisar` : '16 de 16 compases · completo') : `${Math.floor(cursorT() / BAR)} de 16 compases`;
-  const seal = $('#seal'); const on = done && !errs; if (on && !seal.classList.contains('on')) seal.classList.add('on'); if (!on) seal.classList.remove('on');
   $('#ini').textContent = T().n.trim()[0];
 }
 $('#hstrip').onclick = e => { const b = e.target.closest('button'); if (b && !playing) playFrom(+b.dataset.i, true) };
@@ -1276,9 +1358,12 @@ function updatePalette() {
   $('#undo').disabled = !undo.length; $('#fill').disabled = cursorT() >= END;
   const done = cursorT() >= END;
   const replace = sel != null && !slots[sel].fixed && !slots[sel].start;
-  $('#where').innerHTML = replace ? `Reemplazar el acorde ${sel + 1} (c. ${barOf(sel) + 1})` : sel != null ? 'Este acorde es fijo: puedes cambiar su soprano o escucharlo.' : done ? 'Ejercicio completo. Toca un acorde para cambiarlo o escucharlo.' : `Agregar en el <b>c. ${Math.floor(cursorT() / BAR) + 1}${cursorT() % BAR ? ', segunda mitad' : ''}</b>`;
-  btns.forEach(b => { b.className = 'pb'; b.disabled = (!replace && (done || sel != null)) });
-  if (!replace && (done || sel != null)) return;
+  $('#where').innerHTML = replace ? `Reemplazar el acorde ${sel + 1} (c. ${barOf(sel) + 1})` : sel != null ? 'Este acorde es fijo: puedes cambiar su soprano o escucharlo.' : done ? (S.ex ? 'Ejercicio completo. Toca un acorde en la partitura para cambiarlo o escucharlo.' : 'Ejercicio completo: en la paleta van pintados los acordes usados. Toca un acorde en la partitura para cambiarlo; la paleta mostrará en verde y ámbar los que enlazan bien.') : `Agregar en el <b>c. ${Math.floor(cursorT() / BAR) + 1}${cursorT() % BAR ? ', segunda mitad' : ''}</b>`;
+  btns.forEach(b => { b.className = 'pb'; b.style.background = ''; b.style.color = ''; b.disabled = (!replace && (done || sel != null)) });
+  if (!replace && (done || sel != null)) {
+    if (done && sel == null && !S.ex) { const used = new Set(slots.map(s => s.tok)); btns.forEach(b => { if (!used.has(b.dataset.tok)) return; try { const k = chordColor(CORE.chord(b.dataset.tok)); b.classList.add('used'); b.style.background = k.bg; b.style.color = k.fg } catch (e) {} }) }
+    return;
+  }
   let i = replace ? sel : slots.length, prevRow = rows[i - 1], prevC = seq[i - 1] && seq[i - 1].c, nextC = null;
   if (replace) nextC = seq[i + 1] ? seq[i + 1].c : null;
   else { const f = fixedAfter(cursorT() + S.dur); if (f) { try { nextC = CORE.chord(f.tok) } catch (e) {} } }
@@ -1423,7 +1508,29 @@ function piano(m, v, t, d) {
   g.gain.setValueAtTime(.62, t); g.gain.setValueAtTime(.62, t + d); g.gain.exponentialRampToValueAtTime(.001, t + d + .45);
   s.connect(g); g.connect(OUT); s.start(t); s.stop(t + d + .5); live.push(s);
 }
-const PLAY = { coro: choir, clave, piano };
+// campanas: parciales inarmónicos de campana (hum, fundamental, 3ª menor, 5ª, nominal y superiores) con caídas distintas
+const BELL = [[.5, .45, 2.2], [1, 1, 1.6], [1.2, .5, 1.1], [1.5, .35, .9], [2, .55, .8], [2.5, .22, .5], [3, .18, .4], [4.2, .1, .25]];
+function campana(m, v, t, d) {
+  const f = hz(m), g = AC.createGain(), reg = Math.max(.5, 1.6 - (m - 48) / 40), end = t + Math.max(d + .6, 2.4 * reg);
+  g.gain.setValueAtTime(1, t); g.gain.setValueAtTime(1, end - .25); g.gain.linearRampToValueAtTime(0, end); g.connect(OUT);
+  BELL.forEach(([r, a, T]) => { if (f * r > 9000) return; const o = AC.createOscillator(), gg = AC.createGain(); o.frequency.value = f * r;
+    const A = .11 * a * [1.1, .85, .8, .9][v]; gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(A, t + .003); gg.gain.exponentialRampToValueAtTime(.0004, t + T * reg * 2.4);
+    o.connect(gg); gg.connect(g); o.start(t); o.stop(end); live.push(o) });
+}
+// violín: dos sierras, vibrato que entra tarde, resonancias del cuerpo (filtros de pico) y arco suave
+const BODY = [[290, 3, 6], [480, 2.5, 4], [1050, 2, 3], [2900, 1.5, 5]];
+function violin(m, v, t, d) {
+  const f = hz(m), env = AC.createGain(), sum = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+  lfo.frequency.value = 5.4 + Math.random() * .5; lg.gain.setValueAtTime(0, t); lg.gain.linearRampToValueAtTime(f * .0055, t + Math.min(.45, d * .6)); lfo.connect(lg);
+  const oss = [0, 5].map(c => { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f * 2 ** (c / 1200); lg.connect(o.frequency); o.connect(sum); return o });
+  let node = sum; const hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 160; node.connect(hp); node = hp;
+  BODY.forEach(([F, Q, G]) => { const b = AC.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = F; b.Q.value = Q; b.gain.value = G; node.connect(b); node = b });
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; node.connect(lp); lp.connect(env); env.connect(OUT);
+  const A = .075 * [1.1, 1, 1, 1.05][v];
+  env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(A, t + .09); env.gain.setValueAtTime(A, t + d); env.gain.linearRampToValueAtTime(0, t + d + .2);
+  [...oss, lfo].forEach(o => { o.start(t); o.stop(t + d + .25) }); live.push(...oss, lfo);
+}
+const PLAY = { coro: choir, clave, piano, campana, violin };
 function stopAll() {
   live.forEach(o => { try { o.stop() } catch (e) {} }); live = []; timers.forEach(clearTimeout); timers = [];
   document.querySelectorAll('#score .col.on').forEach(r => r.classList.remove('on'));

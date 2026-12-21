@@ -9,7 +9,7 @@ Herramienta para armar ejercicios de armonía a cuatro voces de 16 compases, aco
 *Haz clic en la imagen para abrir la herramienta.*
 
 **Autor:** Víctor Caces Riquelme · victorcaces@gmail.com · Licenciado en Ciencias y Artes Musicales, PUCV (Chile)
-**Versión:** 1.8 (20-12-2026)
+**Versión:** 1.9 (21-12-2026)
 **Desarrollo:** con asistencia de Claude (Anthropic) en la programación.
 **Herramienta hermana:** [Acordes alterados](https://github.com/victorcaces/cadencias-alteradas) (antes «Cadencias alteradas»), con 48 frases ya escritas.
 
@@ -33,7 +33,8 @@ Al marcar **Ejercicio** se oculta parte de la partitura para practicar en el tec
 - **Quintas de Mozart:** se sigue a Morales Quintana, que las considera inevitables y permitidas. Si hay otra disposición casi igual de buena sin ellas, el programa la prefiere; si no, las deja y las marca aparte, sin contarlas como error. Morris (p. 43) prefiere resolver la sexta alemana a través de la I6/4.
 - **Bajo cifrado al estilo inglés de Morris:** intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Sextas aumentadas y napolitano según el apartado 10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6); la tríada aumentada se cifra ♯5.
 - **Adornos en la soprano** (notas de paso, bordaduras, retardos, síncopas, tresillos), verificados contra paralelas, cruces e intervalos aumentados.
-- **Audio:** coro, clavecín o piano; se escucha desde el inicio, desde cualquier compás o un solo acorde.
+- **Audio:** coro, clavecín, piano, campanas o violín; se escucha desde el inicio, desde cualquier compás o un solo acorde.
+- **Guardar y exportar:** favoritos con nombre (en el navegador), descarga y carga de favoritos en un archivo, imagen PNG de la partitura e impresión o PDF.
 - **Colores de las armonías:** una propuesta de color para cada acorde (tono según la fundamental; claridad y saturación según la calidad), con sus fuentes. Es un apoyo para estudiar, no un dato: ningún estudio midió colores de acordes aislados.
 - Los ejercicios se guardan en el navegador, por tonalidad y tipo de cadencia.
 
@@ -57,5 +58,5 @@ Puedes ver y usar la herramienta en línea. No está permitido copiar, modificar
 - **Colores:** Itoh, K. y cols. (2017). Musical pitch classes have rainbow hues in pitch class-color synesthesia. *Scientific Reports*. PMC5736759. Palmer, S. E., Schloss, K. B., Xu, Z. y Prado-León, L. R. (2013). Music–color associations are mediated by emotion. *PNAS*, 110(22), 8836–8841. PMC3670360.
 - **Notación:** [VexFlow](https://github.com/0xfe/vexflow) 4.2.3, de Mohit Muthanna Cheppudira y colaboradores, licencia MIT, cargado desde jsDelivr.
 - **Muestras de piano** (`piano/*.mp3`): [Salamander Grand Piano V3](https://sfzinstruments.github.io/pianos/salamander), de Alexander Holm, licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Recortadas y convertidas a mono; siguen bajo su licencia original.
-- **Coro y clavecín:** sintetizados en el navegador: formantes de vocal y el método de cuerda pulsada de Karplus, K. y Strong, A. (1983), «Digital Synthesis of Plucked-String and Drum Timbres», *Computer Music Journal*, 7(2), 43–55.
+- **Coro, clavecín, campanas y violín:** sintetizados en el navegador (campanas con parciales inarmónicos; violín con sierras, vibrato y resonancias del cuerpo); formantes de vocal y el método de cuerda pulsada de Karplus, K. y Strong, A. (1983), «Digital Synthesis of Plucked-String and Drum Timbres», *Computer Music Journal*, 7(2), 43–55.
 - **Tipografía:** Cinzel y Libre Franklin, cargadas desde Google Fonts, licencia SIL Open Font License.
