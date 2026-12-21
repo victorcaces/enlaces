@@ -9,7 +9,7 @@ Herramienta para armar ejercicios de armonía a cuatro voces de 16 compases, aco
 *Haz clic en la imagen para abrir la herramienta.*
 
 **Autor:** Víctor Caces Riquelme · victorcaces@gmail.com · Licenciado en Ciencias y Artes Musicales, PUCV (Chile)
-**Versión:** 1.9 (21-12-2026)
+**Versión:** 1.10 (21-12-2026)
 **Desarrollo:** con asistencia de Claude (Anthropic) en la programación.
 **Herramienta hermana:** [Acordes alterados](https://github.com/victorcaces/cadencias-alteradas) (antes «Cadencias alteradas»), con 48 frases ya escritas.
 

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="version" content="1.9">
+<meta name="version" content="1.10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enlaces</title>
 <meta name="claude:search" content="Enlaces: ejercicios interactivos de armonía a cuatro voces de 16 compases, en la línea del bajo cifrado de R. O. Morris. Se eligen acordes de una paleta de grados, tétradas, dominantes secundarias, intercambio modal, acordes alterados y aumentados en todas sus inversiones; el programa calcula la conducción de voces, escribe el bajo cifrado, marca quintas, resoluciones y adornos, y hace sonar el resultado con coro, clavecín o piano. La partitura tiene aspecto de manuscrito iluminado con acentos luminosos, y una paleta final propone colores sinestésicos para cada armonía.">
@@ -46,6 +46,9 @@ button,select{font:inherit;color:inherit}
 .pick{display:flex;gap:6px;flex:1 1 320px}
 .gbtn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer;white-space:nowrap}
 .keep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.sheet .gbtn,.sheet .keep select,.sheet .keep input{background:#fffdf8;color:#151515;border:1.5px solid #151515;color-scheme:light}
+.sheet .gbtn:hover{background:#f3ead6}
+.keep input{min-height:44px;flex:1 1 220px;padding:0 12px;border-radius:10px;font:inherit}
 .keep select{min-height:44px;max-width:100%;padding:0 10px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font:inherit}
 label.gbtn{display:inline-flex;align-items:center}
 .pb.used{border-color:rgba(0,0,0,.35)}
@@ -160,6 +163,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <div class="seg" id="cif" role="group" aria-label="Bajo el pentagrama" style="margin:4px 0"><button type="button" data-c="bajo">Bajo cifrado</button><button type="button" data-c="grados">Grados</button><button type="button" data-c="ambos">Ambos</button></div>
     </div>
     <div class="keep" id="keep" role="group" aria-label="Guardar y exportar">
+      <input type="text" id="favname" maxlength="120" placeholder="Nombre del ejercicio (opcional)" aria-label="Nombre del ejercicio">
       <button type="button" class="gbtn" id="favsave">Guardar en favoritos</button>
       <select id="favsel" aria-label="Favoritos guardados"></select>
       <button type="button" class="gbtn" id="favdel" disabled>Borrar favorito</button>
@@ -290,7 +294,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
       <p class="foot">Bajo cifrado al estilo inglés de R. O. Morris, <i>Figured Harmony at the Keyboard</i> (Oxford University Press): los números indican los intervalos sobre el bajo; una alteración sola se refiere a la 3ª; ♮ cancela la armadura. Las sextas aumentadas y el napolitano siguen el apartado 10 de Morris (♯6, ♯6 4 3, ♯6 5, ♭6), y la tríada aumentada se cifra ♯5. Los grados romanos siguen a Morales Quintana (2000), <i>Manual de armonía</i>. Morris (pág. 43) señala que la sexta alemana resuelve en V directamente o a través de la I6/4, y que esto último es necesario si se quieren evitar las quintas consecutivas; Morales las considera inevitables y permitidas. El programa sigue el criterio de Morales: si una disposición sin quintas de Mozart es casi igual de buena, la prefiere; si no, las deja y las marca aparte, sin contarlas como error.</p>
       <p class="foot">Notación: VexFlow 4.2.3 (MIT). Piano: Salamander Grand Piano V3, de Alexander Holm (CC BY 3.0). Coro, clavecín, campanas y violín sintetizados en el navegador. Los ejercicios se guardan en este navegador, por tonalidad y tipo de cadencia.</p>
     </details>
-    <p class="credit">Enlaces <b>v1.9</b> (21-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
+    <p class="credit">Enlaces <b>v1.10</b> (21-12-2026) · Creado por <b>Víctor Caces Riquelme</b> · <a href="mailto:victorcaces@gmail.com">victorcaces@gmail.com</a></p>
   </section>
 </main>
 
@@ -1013,7 +1017,7 @@ function markG() { gsel.value = S.gid || ''; gsol.disabled = !S.gid; gsol.textCo
 gsel.onchange = () => {
   const g = GUIDED.find(x => x.id === gsel.value); if (!g) { S.gid = null; markG(); save(); return }
   const k = `${g.tid}|${g.key}|${g.mode}`, mine = EX[k];
-  if (mine && mine.length > 1 && JSON.stringify(mine) !== JSON.stringify(g.slots) && !confirm('Ya tienes un ejercicio guardado con esta cadencia y tonalidad. ¿Reemplazarlo por el ejercicio guiado?')) { markG(); return }
+  backup(k, mine, g.slots);
   S.gid = g.id; S.tid = g.tid; S.mode = g.mode; S.key = g.key; S.ex = true; S.exk = 'morris';
   EX[k] = g.slots.map(x => Object.assign({}, x));
   drawKeys(); fillTyp(); markEx(); load();
@@ -1025,17 +1029,23 @@ const FKEY = 'enlaces-fav-v1', favsel = $('#favsel');
 let FAV = []; try { FAV = JSON.parse(localStorage.getItem(FKEY) || '[]') || [] } catch (e) { FAV = [] }
 const favSave = () => { try { localStorage.setItem(FKEY, JSON.stringify(FAV)); return true } catch (e) { $('#kstat').textContent = 'No se pudo guardar en este navegador'; return false } };
 const kmsg = t => { $('#kstat').textContent = t; clearTimeout(kmsg.t); kmsg.t = setTimeout(() => $('#kstat').textContent = '', 4000) };
-function fillFav() { favsel.innerHTML = `<option value="">${FAV.length ? `Favoritos (${FAV.length})…` : 'Sin favoritos guardados'}</option>` + FAV.map(f => `<option value="${f.id}">${f.n.replace(/</g, '&lt;')}</option>`).join(''); $('#favdel').disabled = true }
+function fillFav() { const b = $('#favdel'); delete b.dataset.arm; b.textContent = 'Borrar favorito'; favsel.innerHTML = `<option value="">${FAV.length ? `Favoritos (${FAV.length})…` : 'Sin favoritos guardados'}</option>` + FAV.map(f => `<option value="${f.id}">${f.n.replace(/</g, '&lt;')}</option>`).join(''); $('#favdel').disabled = true }
 function keyName() { return (SOLF[S.key[0]] + S.key.slice(1).replace('#', '♯').replace('b', '♭')).replace(/^./, c => S.mode === 'maj' ? c.toUpperCase() : c) + (S.mode === 'maj' ? ' mayor' : ' menor') }
+function backup(k, mine, next) {
+  if (!mine || mine.length < 2 || JSON.stringify(mine) === JSON.stringify(next) || GUIDED.some(g => JSON.stringify(g.slots) === JSON.stringify(mine)) || FAV.some(f => JSON.stringify(f.slots) === JSON.stringify(mine))) return;
+  const [tid, key, mode] = k.split('|'), t = T0(tid); if (!t) return;
+  FAV.push({ id: 'f' + Date.now(), n: `Copia automática · ${mode === 'maj' && t.nMaj ? t.nMaj : t.n} · ${new Date().toLocaleString('es-CL')}`, tid, mode, key, slots: mine.map(s => Object.assign({}, s)) });
+  favSave(); fillFav(); kmsg('Tu ejercicio anterior quedó guardado en favoritos como copia automática');
+}
 function useEx(x) {
   const k = `${x.tid}|${x.key}|${x.mode}`, mine = EX[k];
-  if (mine && mine.length > 1 && JSON.stringify(mine) !== JSON.stringify(x.slots) && !confirm('Ya tienes un ejercicio guardado con esta cadencia y tonalidad. ¿Reemplazarlo?')) return false;
+  backup(k, mine, x.slots);
   S.tid = x.tid; S.mode = x.mode; S.key = x.key; EX[k] = x.slots.map(s => Object.assign({}, s)); return true;
 }
 $('#favsave').onclick = () => {
   const t = T0(S.tid), def = `${S.mode === 'maj' && t.nMaj ? t.nMaj : t.n} · ${keyName()} · ${new Date().toLocaleDateString('es-CL')}`;
-  const n = prompt('Nombre del ejercicio', def); if (n == null) return;
-  FAV.push({ id: 'f' + Date.now(), n: n.trim() || def, tid: S.tid, mode: S.mode, key: S.key, slots: slots.map(s => Object.assign({}, s)) });
+  const n = $('#favname').value.trim(); $('#favname').value = '';
+  FAV.push({ id: 'f' + Date.now(), n: n || def, tid: S.tid, mode: S.mode, key: S.key, slots: slots.map(s => Object.assign({}, s)) });
   if (favSave()) { fillFav(); favsel.value = FAV[FAV.length - 1].id; $('#favdel').disabled = false; kmsg('Guardado en favoritos') }
 };
 favsel.onchange = () => {
@@ -1044,7 +1054,11 @@ favsel.onchange = () => {
   if (!useEx(f)) { favsel.value = ''; $('#favdel').disabled = true; return }
   S.gid = null; drawKeys(); fillTyp(); load(); favsel.value = f.id; $('#favdel').disabled = false;
 };
-$('#favdel').onclick = () => { const f = FAV.find(x => x.id === favsel.value); if (!f || !confirm(`¿Borrar «${f.n}» de los favoritos?`)) return; FAV = FAV.filter(x => x !== f); favSave(); fillFav(); kmsg('Favorito borrado') };
+$('#favdel').onclick = () => { // dos toques para borrar (sin ventana de confirmación)
+  const b = $('#favdel'), f = FAV.find(x => x.id === favsel.value); if (!f) return;
+  if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = '¿Borrar? Toca otra vez'; clearTimeout(b.t); b.t = setTimeout(() => { delete b.dataset.arm; b.textContent = 'Borrar favorito' }, 4000); return }
+  delete b.dataset.arm; b.textContent = 'Borrar favorito'; FAV = FAV.filter(x => x !== f); favSave(); fillFav(); kmsg('Favorito borrado');
+};
 // dentro de claude.ai las descargas pasan por la capacidad «downloads»; fuera (GitHub Pages, versión sin conexión), por un enlace normal
 let DL = null; try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d }).catch(() => {}) } catch (e) {}
 const download = (blob, name) => {
