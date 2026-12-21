@@ -1045,7 +1045,12 @@ favsel.onchange = () => {
   S.gid = null; drawKeys(); fillTyp(); load(); favsel.value = f.id; $('#favdel').disabled = false;
 };
 $('#favdel').onclick = () => { const f = FAV.find(x => x.id === favsel.value); if (!f || !confirm(`¿Borrar «${f.n}» de los favoritos?`)) return; FAV = FAV.filter(x => x !== f); favSave(); fillFav(); kmsg('Favorito borrado') };
-const download = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500) };
+// dentro de claude.ai las descargas pasan por la capacidad «downloads»; fuera (GitHub Pages, versión sin conexión), por un enlace normal
+let DL = null; try { if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d }).catch(() => {}) } catch (e) {}
+const download = (blob, name) => {
+  if (DL) { DL.save({ filename: name, data: blob }).then(() => kmsg('Archivo descargado')).catch(e => kmsg(e && e.code === 'declined' ? 'Descarga cancelada' : e && e.code === 'host_unavailable' ? 'Esta app no guarda archivos: abre Enlaces en un navegador' : 'No se pudo descargar aquí')); return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500);
+};
 const fname = s => s.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, ' ').trim();
 $('#favexp').onclick = () => { if (!FAV.length) { kmsg('No hay favoritos para descargar'); return } download(new Blob([JSON.stringify({ app: 'Enlaces', v: 1, fav: FAV }, null, 1)], { type: 'application/json' }), `Enlaces favoritos ${new Date().toISOString().slice(0, 10)}.json`) };
 $('#favimp').onchange = e => {
